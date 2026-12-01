@@ -19,7 +19,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>17.98372cm</Width>
+                  <Width>18.95702cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -34,13 +34,13 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>2.09136cm</Width>
+                                    <Width>3.09136cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>6.61472cm</Width>
+                                    <Width>5.61472cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.51316cm</Width>
+                                    <Width>2.57113cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>1.5937cm</Width>
@@ -367,6 +367,7 @@
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="SalesLineNo3">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
@@ -2288,7 +2289,7 @@
                               <Top>0.025in</Top>
                               <Left>0.08819cm</Left>
                               <Height>4.74591cm</Height>
-                              <Width>17.81086cm</Width>
+                              <Width>18.86883cm</Width>
                               <Style />
                             </Tablix>
                             <Tablix Name="Table">
@@ -13277,7 +13278,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>17.81086cm</Width>
+                                    <Width>18.86883cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
@@ -13502,7 +13503,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                               <Top>5.34591cm</Top>
                               <Left>0.08819cm</Left>
                               <Height>1.3cm</Height>
-                              <Width>17.81086cm</Width>
+                              <Width>18.86883cm</Width>
                               <ZIndex>3</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(Fields!Comment_SalesHeader__.Value,FALSE,TRUE)</Hidden>
@@ -13594,7 +13595,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
             <Top>0.03175cm</Top>
             <Left>0cm</Left>
             <Height>6.75174cm</Height>
-            <Width>17.98372cm</Width>
+            <Width>18.95702cm</Width>
             <Style>
               <FontSize>9pt</FontSize>
             </Style>
@@ -13603,7 +13604,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
         <Height>6.78349cm</Height>
         <Style />
       </Body>
-      <Width>17.98372cm</Width>
+      <Width>18.95702cm</Width>
       <Page>
         <PageHeader>
           <Height>11.39505cm</Height>
@@ -13693,8 +13694,8 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>3.62889cm</Top>
-              <Left>12.693cm</Left>
+              <Top>3.52306cm</Top>
+              <Left>13.46029cm</Left>
               <Height>12pt</Height>
               <Width>2.63669cm</Width>
               <ZIndex>3</ZIndex>
@@ -13753,8 +13754,8 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>4.19334cm</Top>
-              <Left>12.693cm</Left>
+              <Top>4.08751cm</Top>
+              <Left>13.46029cm</Left>
               <Height>12pt</Height>
               <Width>2.63669cm</Width>
               <ZIndex>5</ZIndex>
@@ -14121,8 +14122,8 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>3.62889cm</Top>
-              <Left>15.32969cm</Left>
+              <Top>3.52306cm</Top>
+              <Left>16.09698cm</Left>
               <Height>12pt</Height>
               <Width>2.57414cm</Width>
               <ZIndex>17</ZIndex>
@@ -14272,8 +14273,8 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>4.19334cm</Top>
-              <Left>15.32969cm</Left>
+              <Top>4.08751cm</Top>
+              <Left>16.09698cm</Left>
               <Height>12pt</Height>
               <Width>2.57414cm</Width>
               <ZIndex>22</ZIndex>
@@ -14608,7 +14609,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <Top>0.59968cm</Top>
-              <Left>12.12142cm</Left>
+              <Left>12.96351cm</Left>
               <Height>20pt</Height>
               <Width>5.77763cm</Width>
               <ZIndex>33</ZIndex>
@@ -14637,8 +14638,8 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>3.06445cm</Top>
-              <Left>15.32969cm</Left>
+              <Top>2.95862cm</Top>
+              <Left>16.09698cm</Left>
               <Height>12pt</Height>
               <Width>2.57414cm</Width>
               <ZIndex>34</ZIndex>
@@ -14820,8 +14821,8 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox53</rd:DefaultName>
-              <Top>3.06445cm</Top>
-              <Left>12.693cm</Left>
+              <Top>2.95862cm</Top>
+              <Left>13.46029cm</Left>
               <Height>12pt</Height>
               <Width>2.63669cm</Width>
               <ZIndex>40</ZIndex>
@@ -15128,7 +15129,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>5.62655cm</Top>
               <Left>0.08819cm</Left>
               <Height>19.75pt</Height>
-              <Width>504.87477pt</Width>
+              <Width>534.86447pt</Width>
               <ZIndex>50</ZIndex>
               <Style>
                 <Border>
@@ -15307,7 +15308,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                   </Paragraphs>
                   <rd:DefaultName>Textbox5</rd:DefaultName>
                   <Top>0.30046in</Top>
-                  <Left>5.41266in</Left>
+                  <Left>5.91266in</Left>
                   <Height>12pt</Height>
                   <Width>3.63479cm</Width>
                   <ZIndex>5</ZIndex>
@@ -15339,7 +15340,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>1.1865cm</Top>
-                  <Left>13.74815cm</Left>
+                  <Left>15.01815cm</Left>
                   <Height>12pt</Height>
                   <Width>3.63479cm</Width>
                   <ZIndex>6</ZIndex>
@@ -15368,7 +15369,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>0.2975cm</Top>
-                  <Left>13.74815cm</Left>
+                  <Left>15.01815cm</Left>
                   <Height>12pt</Height>
                   <Width>3.63479cm</Width>
                   <ZIndex>7</ZIndex>
@@ -15397,7 +15398,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>1.64511cm</Top>
-                  <Left>12.05819cm</Left>
+                  <Left>13.32819cm</Left>
                   <Height>12pt</Height>
                   <Width>5.32475cm</Width>
                   <ZIndex>8</ZIndex>
@@ -15424,7 +15425,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>0.2975cm</Top>
-                  <Left>12.05819cm</Left>
+                  <Left>13.32819cm</Left>
                   <Height>12pt</Height>
                   <Width>1.54885cm</Width>
                   <ZIndex>9</ZIndex>
@@ -15453,7 +15454,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>0.76317cm</Top>
-                  <Left>12.05819cm</Left>
+                  <Left>13.32819cm</Left>
                   <Height>12pt</Height>
                   <Width>1.54885cm</Width>
                   <ZIndex>10</ZIndex>
@@ -15482,7 +15483,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>1.1865cm</Top>
-                  <Left>12.05819cm</Left>
+                  <Left>13.32819cm</Left>
                   <Height>12pt</Height>
                   <Width>1.54885cm</Width>
                   <ZIndex>11</ZIndex>
@@ -15497,7 +15498,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>6.32329cm</Top>
               <Left>0.08819cm</Left>
               <Height>2.71167cm</Height>
-              <Width>17.81086cm</Width>
+              <Width>18.86883cm</Width>
               <ZIndex>51</ZIndex>
               <Style>
                 <Border>
@@ -15692,7 +15693,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>10.23777cm</Top>
               <Left>0.03472in</Left>
               <Height>28.34646pt</Height>
-              <Width>2.52039cm</Width>
+              <Width>2.83789cm</Width>
               <ZIndex>57</ZIndex>
               <Style>
                 <Border>
@@ -15726,7 +15727,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>9.23777cm</Top>
               <Left>0.03472in</Left>
               <Height>1cm</Height>
-              <Width>2.52146cm</Width>
+              <Width>2.83896cm</Width>
               <ZIndex>58</ZIndex>
               <Style>
                 <Border>
@@ -15760,9 +15761,9 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>PaymentTermsDescriptionCaption_1</rd:DefaultName>
               <Top>9.23777cm</Top>
-              <Left>15.91056cm</Left>
+              <Left>16.54556cm</Left>
               <Height>1cm</Height>
-              <Width>1.98849cm</Width>
+              <Width>2.41146cm</Width>
               <ZIndex>59</ZIndex>
               <Style>
                 <Border>
@@ -15796,9 +15797,9 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>PaymentTermsDescription_1</rd:DefaultName>
               <Top>10.23777cm</Top>
-              <Left>15.91056cm</Left>
+              <Left>16.54556cm</Left>
               <Height>1cm</Height>
-              <Width>1.98849cm</Width>
+              <Width>2.41146cm</Width>
               <ZIndex>60</ZIndex>
               <Style>
                 <Border>
@@ -15831,7 +15832,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <Top>10.23777cm</Top>
-              <Left>11.23023cm</Left>
+              <Left>11.86523cm</Left>
               <Height>28.34646pt</Height>
               <Width>1.98033cm</Width>
               <ZIndex>61</ZIndex>
@@ -15865,7 +15866,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <Top>9.23777cm</Top>
-              <Left>11.23023cm</Left>
+              <Left>11.86523cm</Left>
               <Height>28.34655pt</Height>
               <Width>1.98033cm</Width>
               <ZIndex>62</ZIndex>
@@ -15901,7 +15902,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>PaymentTermsDescriptionCaption_1</rd:DefaultName>
               <Top>9.23777cm</Top>
-              <Left>2.60858cm</Left>
+              <Left>2.92608cm</Left>
               <Height>1cm</Height>
               <Width>6.64132cm</Width>
               <ZIndex>63</ZIndex>
@@ -15937,7 +15938,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>PaymentTermsDescription_1</rd:DefaultName>
               <Top>10.23777cm</Top>
-              <Left>2.60858cm</Left>
+              <Left>2.92608cm</Left>
               <Height>1cm</Height>
               <Width>6.64132cm</Width>
               <ZIndex>64</ZIndex>
@@ -15972,7 +15973,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>PaymentTermsDescriptionCaption_1</rd:DefaultName>
               <Top>9.23777cm</Top>
-              <Left>13.21056cm</Left>
+              <Left>13.84556cm</Left>
               <Height>1cm</Height>
               <Width>2.7cm</Width>
               <ZIndex>65</ZIndex>
@@ -16008,7 +16009,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>PaymentTermsDescription_1</rd:DefaultName>
               <Top>10.23777cm</Top>
-              <Left>13.21056cm</Left>
+              <Left>13.84556cm</Left>
               <Height>1cm</Height>
               <Width>2.7cm</Width>
               <ZIndex>66</ZIndex>
@@ -16042,9 +16043,9 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <Top>9.23777cm</Top>
-              <Left>9.2499cm</Left>
+              <Left>9.5674cm</Left>
               <Height>28.34655pt</Height>
-              <Width>1.98033cm</Width>
+              <Width>2.29783cm</Width>
               <ZIndex>67</ZIndex>
               <Style>
                 <Border>
@@ -16078,9 +16079,9 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <Top>10.23777cm</Top>
-              <Left>9.2499cm</Left>
+              <Left>9.5674cm</Left>
               <Height>28.34646pt</Height>
-              <Width>1.98033cm</Width>
+              <Width>2.29783cm</Width>
               <ZIndex>68</ZIndex>
               <Style>
                 <Border>
@@ -16122,7 +16123,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>5.23783cm</Top>
               <Left>12.22169cm</Left>
               <Height>0.5cm</Height>
-              <Width>5.62964cm</Width>
+              <Width>6.68283cm</Width>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
@@ -16152,7 +16153,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>5.23783cm</Top>
               <Left>0.05612cm</Left>
               <Height>0.5cm</Height>
-              <Width>7.00104in</Width>
+              <Width>7.4413in</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -16185,7 +16186,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>2.182cm</Top>
               <Left>7.71525cm</Left>
               <Height>0.6cm</Height>
-              <Width>10.18858cm</Width>
+              <Width>11.24177cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
@@ -16218,7 +16219,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>3.532cm</Top>
               <Left>7.71525cm</Left>
               <Height>0.6cm</Height>
-              <Width>10.18858cm</Width>
+              <Width>11.24177cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border>
@@ -16251,7 +16252,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>4.23783cm</Top>
               <Left>0.08819cm</Left>
               <Height>0.5cm</Height>
-              <Width>17.81086cm</Width>
+              <Width>18.86405cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
@@ -16285,7 +16286,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>4.73783cm</Top>
               <Left>0.0279cm</Left>
               <Height>0.5cm</Height>
-              <Width>7.01403in</Width>
+              <Width>7.45241in</Width>
               <ZIndex>5</ZIndex>
               <Style>
                 <Border>
@@ -16320,7 +16321,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>1.30066cm</Top>
               <Left>15.50251cm</Left>
               <Height>0.52333cm</Height>
-              <Width>0.94352in</Width>
+              <Width>1.36004in</Width>
               <ZIndex>6</ZIndex>
               <Visibility>
                 <Hidden>=IIF(Code.GetData(56,1) = 0,TRUE,FALSE)</Hidden>
@@ -16463,7 +16464,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>0.254cm</Top>
               <Left>15.50251cm</Left>
               <Height>0.52333cm</Height>
-              <Width>0.94352in</Width>
+              <Width>1.36004in</Width>
               <ZIndex>10</ZIndex>
               <Style>
                 <Border>
@@ -16497,7 +16498,7 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
               <Top>0.77733cm</Top>
               <Left>15.50251cm</Left>
               <Height>15.01593pt</Height>
-              <Width>0.94352in</Width>
+              <Width>1.36004in</Width>
               <ZIndex>11</ZIndex>
               <Visibility>
                 <Hidden>=IIF(Code.GetData(56,1) = 0,TRUE,FALSE)</Hidden>
@@ -16672,10 +16673,10 @@ Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value),1)</Hidden>
         <PageWidth>21cm</PageWidth>
         <InteractiveHeight>11in</InteractiveHeight>
         <InteractiveWidth>8.5in</InteractiveWidth>
-        <LeftMargin>1.5cm</LeftMargin>
-        <RightMargin>1.5cm</RightMargin>
-        <TopMargin>0.5cm</TopMargin>
-        <BottomMargin>0.5cm</BottomMargin>
+        <LeftMargin>1cm</LeftMargin>
+        <RightMargin>1cm</RightMargin>
+        <TopMargin>1cm</TopMargin>
+        <BottomMargin>1cm</BottomMargin>
         <ColumnSpacing>1.27cm</ColumnSpacing>
         <Style />
       </Page>

@@ -34,10 +34,10 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>2.4894cm</Width>
+                                    <Width>3.4894cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>5.34476cm</Width>
+                                    <Width>4.34476cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>1.63404cm</Width>
@@ -376,6 +376,7 @@ Incl. GST</Value>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="textbox6">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
@@ -530,6 +531,7 @@ Incl. GST</Value>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="SalesInvoiceLineNo3">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
@@ -569,6 +571,7 @@ Incl. GST</Value>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="textbox178">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
@@ -20152,8 +20155,9 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
         <InteractiveHeight>11in</InteractiveHeight>
         <InteractiveWidth>8.5in</InteractiveWidth>
         <LeftMargin>1cm</LeftMargin>
-        <TopMargin>0.5cm</TopMargin>
-        <BottomMargin>0.5cm</BottomMargin>
+        <RightMargin>1cm</RightMargin>
+        <TopMargin>1cm</TopMargin>
+        <BottomMargin>1cm</BottomMargin>
         <ColumnSpacing>1.27cm</ColumnSpacing>
         <Style>
           <Border>
