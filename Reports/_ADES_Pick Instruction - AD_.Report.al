@@ -51,9 +51,6 @@ report 70209 "ADES_Pick Instruction - AD"
             column(OrderPickingListCaption2__; STRSUBSTNO(OrderPickingListCaption2, CopyText))
             {
             }
-            column(ADES_SaleTermsandConditions_SalesSetup__; SalesSetup."ADES_Sale Terms & Conditions")
-            {
-            }
             dataitem("Sales Header"; "Sales Header")
             {
                 DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST(Order));

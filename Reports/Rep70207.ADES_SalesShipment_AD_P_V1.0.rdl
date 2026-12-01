@@ -2783,12 +2783,6 @@ End Function
         <Field Name="CustPhoneNo">
           <DataField>CustPhoneNo</DataField>
         </Field>
-        <Field Name="CompInfoCreditCardSurcharge">
-          <DataField>CompInfoCreditCardSurcharge</DataField>
-        </Field>
-        <Field Name="CompInfoCreditCardSurchargeFormat">
-          <DataField>CompInfoCreditCardSurchargeFormat</DataField>
-        </Field>
         <Field Name="Name_CompanyInfo__">
           <DataField>Name_CompanyInfo__</DataField>
         </Field>

@@ -31,9 +31,6 @@
                   <Width>3.58833cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.58832cm</Width>
-                </TablixColumn>
-                <TablixColumn>
                   <Width>2.08833cm</Width>
                 </TablixColumn>
                 <TablixColumn>
@@ -177,42 +174,6 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>Customer</Value>
-                                  <Style>
-                                    <FontSize>8pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox7</rd:DefaultName>
-                          <ZIndex>9</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                            <VerticalAlign>Bottom</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox9">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value EvaluationMode="Constant">Industry Code</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -514,9 +475,6 @@
                                 <Width>3.58832cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.58833cm</Width>
-                              </TablixColumn>
-                              <TablixColumn>
                                 <Width>2.08833cm</Width>
                               </TablixColumn>
                               <TablixColumn>
@@ -649,38 +607,6 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=Fields!SellToCustomerName_SalesInvoiceLine__.Value</Value>
-                                                <Style>
-                                                  <FontSize>8pt</FontSize>
-                                                </Style>
-                                              </TextRun>
-                                            </TextRuns>
-                                            <Style>
-                                              <TextAlign>Left</TextAlign>
-                                            </Style>
-                                          </Paragraph>
-                                        </Paragraphs>
-                                        <rd:DefaultName>SellToCustomerName_SalesInvoiceLine__</rd:DefaultName>
-                                        <Style>
-                                          <Border>
-                                            <Style>Solid</Style>
-                                          </Border>
-                                          <VerticalAlign>Middle</VerticalAlign>
-                                          <PaddingLeft>2pt</PaddingLeft>
-                                          <PaddingRight>2pt</PaddingRight>
-                                        </Style>
-                                      </Textbox>
-                                    </CellContents>
-                                  </TablixCell>
-                                  <TablixCell>
-                                    <CellContents>
-                                      <Textbox Name="SellToCustomerName_SalesInvoiceLine__3">
-                                        <CanGrow>true</CanGrow>
-                                        <KeepTogether>true</KeepTogether>
-                                        <Paragraphs>
-                                          <Paragraph>
-                                            <TextRuns>
-                                              <TextRun>
-                                                <Value>=Fields!ENIndustryCode_InvCustomer__.Value</Value>
                                                 <Style>
                                                   <FontSize>8pt</FontSize>
                                                 </Style>
@@ -946,7 +872,6 @@
                               <TablixMember />
                               <TablixMember />
                               <TablixMember />
-                              <TablixMember />
                             </TablixMembers>
                           </TablixColumnHierarchy>
                           <TablixRowHierarchy>
@@ -1024,10 +949,9 @@
                             </Border>
                           </Style>
                         </Tablix>
-                        <ColSpan>12</ColSpan>
+                        <ColSpan>11</ColSpan>
                       </CellContents>
                     </TablixCell>
-                    <TablixCell />
                     <TablixCell />
                     <TablixCell />
                     <TablixCell />
@@ -1163,38 +1087,6 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox110</rd:DefaultName>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox47">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>8pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox47</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -1443,40 +1335,37 @@
                           <TablixBody>
                             <TablixColumns>
                               <TablixColumn>
-                                <Width>1.83834cm</Width>
+                                <Width>1.83833cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.26168cm</Width>
+                                <Width>2.26167cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.08832cm</Width>
+                                <Width>2.08831cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.58835cm</Width>
+                                <Width>3.58834cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.58832cm</Width>
+                                <Width>2.08831cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.08832cm</Width>
+                                <Width>3.58834cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.58835cm</Width>
+                                <Width>2.7669cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.76691cm</Width>
+                                <Width>3.68834cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.68835cm</Width>
+                                <Width>1.58235cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>1.58236cm</Width>
+                                <Width>1.28237cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>1.28238cm</Width>
-                              </TablixColumn>
-                              <TablixColumn>
-                                <Width>2.33834cm</Width>
+                                <Width>2.33833cm</Width>
                               </TablixColumn>
                             </TablixColumns>
                             <TablixRows>
@@ -1590,38 +1479,6 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=Fields!SellToCustomerName_SalesCrMemoLine__.Value</Value>
-                                                <Style>
-                                                  <FontSize>8pt</FontSize>
-                                                </Style>
-                                              </TextRun>
-                                            </TextRuns>
-                                            <Style>
-                                              <TextAlign>Left</TextAlign>
-                                            </Style>
-                                          </Paragraph>
-                                        </Paragraphs>
-                                        <rd:DefaultName>SellToCustomerName_SalesInvoiceLine__</rd:DefaultName>
-                                        <Style>
-                                          <Border>
-                                            <Style>Solid</Style>
-                                          </Border>
-                                          <VerticalAlign>Middle</VerticalAlign>
-                                          <PaddingLeft>2pt</PaddingLeft>
-                                          <PaddingRight>2pt</PaddingRight>
-                                        </Style>
-                                      </Textbox>
-                                    </CellContents>
-                                  </TablixCell>
-                                  <TablixCell>
-                                    <CellContents>
-                                      <Textbox Name="SellToCustomerName_SalesInvoiceLine__4">
-                                        <CanGrow>true</CanGrow>
-                                        <KeepTogether>true</KeepTogether>
-                                        <Paragraphs>
-                                          <Paragraph>
-                                            <TextRuns>
-                                              <TextRun>
-                                                <Value>=Fields!ENIndustryCode_CrCustomer__.Value</Value>
                                                 <Style>
                                                   <FontSize>8pt</FontSize>
                                                 </Style>
@@ -1835,7 +1692,6 @@
                                           <PaddingRight>2pt</PaddingRight>
                                         </Style>
                                       </Textbox>
-                                      <rd:Selected>true</rd:Selected>
                                     </CellContents>
                                   </TablixCell>
                                   <TablixCell>
@@ -1877,7 +1733,6 @@
                           </TablixBody>
                           <TablixColumnHierarchy>
                             <TablixMembers>
-                              <TablixMember />
                               <TablixMember />
                               <TablixMember />
                               <TablixMember />
@@ -1966,10 +1821,9 @@
                             </Border>
                           </Style>
                         </Tablix>
-                        <ColSpan>12</ColSpan>
+                        <ColSpan>11</ColSpan>
                       </CellContents>
                     </TablixCell>
-                    <TablixCell />
                     <TablixCell />
                     <TablixCell />
                     <TablixCell />
@@ -2105,38 +1959,6 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox110</rd:DefaultName>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox48">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value />
-                                  <Style>
-                                    <FontSize>8pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Left</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox48</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -2385,40 +2207,37 @@
                           <TablixBody>
                             <TablixColumns>
                               <TablixColumn>
-                                <Width>1.83836cm</Width>
+                                <Width>1.83835cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.26167cm</Width>
+                                <Width>2.26166cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.08832cm</Width>
+                                <Width>2.08831cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.58834cm</Width>
+                                <Width>3.58833cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.58832cm</Width>
+                                <Width>2.08831cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.08832cm</Width>
+                                <Width>3.58833cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.58834cm</Width>
+                                <Width>2.7669cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>2.76691cm</Width>
+                                <Width>3.68836cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.68837cm</Width>
+                                <Width>1.58232cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>1.58233cm</Width>
+                                <Width>1.28239cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>1.2824cm</Width>
-                              </TablixColumn>
-                              <TablixColumn>
-                                <Width>2.33833cm</Width>
+                                <Width>2.33832cm</Width>
                               </TablixColumn>
                             </TablixColumns>
                             <TablixRows>
@@ -2545,38 +2364,6 @@
                                           </Paragraph>
                                         </Paragraphs>
                                         <rd:DefaultName>Textbox110</rd:DefaultName>
-                                        <Style>
-                                          <Border>
-                                            <Style>Solid</Style>
-                                          </Border>
-                                          <VerticalAlign>Middle</VerticalAlign>
-                                          <PaddingLeft>2pt</PaddingLeft>
-                                          <PaddingRight>2pt</PaddingRight>
-                                        </Style>
-                                      </Textbox>
-                                    </CellContents>
-                                  </TablixCell>
-                                  <TablixCell>
-                                    <CellContents>
-                                      <Textbox Name="Textbox133">
-                                        <CanGrow>true</CanGrow>
-                                        <KeepTogether>true</KeepTogether>
-                                        <Paragraphs>
-                                          <Paragraph>
-                                            <TextRuns>
-                                              <TextRun>
-                                                <Value />
-                                                <Style>
-                                                  <FontSize>8pt</FontSize>
-                                                </Style>
-                                              </TextRun>
-                                            </TextRuns>
-                                            <Style>
-                                              <TextAlign>Left</TextAlign>
-                                            </Style>
-                                          </Paragraph>
-                                        </Paragraphs>
-                                        <rd:DefaultName>Textbox111</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Style>Solid</Style>
@@ -2832,7 +2619,6 @@
                               <TablixMember />
                               <TablixMember />
                               <TablixMember />
-                              <TablixMember />
                             </TablixMembers>
                           </TablixColumnHierarchy>
                           <TablixRowHierarchy>
@@ -2848,10 +2634,9 @@
                             </Border>
                           </Style>
                         </Tablix>
-                        <ColSpan>12</ColSpan>
+                        <ColSpan>11</ColSpan>
                       </CellContents>
                     </TablixCell>
-                    <TablixCell />
                     <TablixCell />
                     <TablixCell />
                     <TablixCell />
@@ -2879,7 +2664,6 @@
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
-                <TablixMember />
               </TablixMembers>
             </TablixColumnHierarchy>
             <TablixRowHierarchy>
@@ -2895,7 +2679,7 @@
             <Top>0cm</Top>
             <Left>0.00001cm</Left>
             <Height>3.8cm</Height>
-            <Width>29.69995cm</Width>
+            <Width>27.11163cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -2906,7 +2690,7 @@
         <Height>3.8cm</Height>
         <Style />
       </Body>
-      <Width>29.70001cm</Width>
+      <Width>27.11164cm</Width>
       <Page>
         <PageHeight>21cm</PageHeight>
         <PageWidth>29.7cm</PageWidth>
@@ -3040,9 +2824,6 @@ End Function</Code>
         <Field Name="ItemCategoryCode_SalesInvoiceLine__">
           <DataField>ItemCategoryCode_SalesInvoiceLine__</DataField>
         </Field>
-        <Field Name="ENIndustryCode_InvCustomer__">
-          <DataField>ENIndustryCode_InvCustomer__</DataField>
-        </Field>
         <Field Name="No_SalesCrMemoLine__">
           <DataField>No_SalesCrMemoLine__</DataField>
         </Field>
@@ -3102,9 +2883,6 @@ End Function</Code>
         </Field>
         <Field Name="ItemCategoryCode_SalesCreditLine__">
           <DataField>ItemCategoryCode_SalesCreditLine__</DataField>
-        </Field>
-        <Field Name="ENIndustryCode_CrCustomer__">
-          <DataField>ENIndustryCode_CrCustomer__</DataField>
         </Field>
         <Field Name="SalesRevenueTotal__">
           <DataField>SalesRevenueTotal__</DataField>

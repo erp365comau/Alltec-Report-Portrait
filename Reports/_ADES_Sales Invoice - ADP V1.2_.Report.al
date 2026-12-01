@@ -314,9 +314,6 @@ report 70206 "ADES_Sales Invoice - ADP V1.2"
                     column(PricesIncludVAT_SalesInvHdrCaption; "Sales Invoice Header".FieldCaption("Prices Including VAT"))
                     {
                     }
-                    column(CompInfoCreditCardSurcharge; CompanyInfo."EN Credit Card Surcharge")
-                    {
-                    }
                     column(Name_CompanyInfo__; CompanyInfo.Name)
                     {
                     }
@@ -333,18 +330,6 @@ report 70206 "ADES_Sales Invoice - ADP V1.2"
                     {
                     }
                     column(PostCode_CompanyInfo__; CompanyInfo."Post Code")
-                    {
-                    }
-                    column(CreditCardSurcharge_CompanyInfo__; CompanyInfo."EN Credit Card Surcharge")
-                    {
-                    }
-                    column(PhoneDepartment2_CompanyInfo__; CompanyInfo."EN Phone Department 2")
-                    {
-                    }
-                    column(FaxDepartment1_CompanyInfo__; CompanyInfo."EN Fax Department 1")
-                    {
-                    }
-                    column(EmailDepartment2_CompanyInfo__; CompanyInfo."EN Email Department 2")
                     {
                     }
                     column(Taxable; Taxable)
@@ -378,9 +363,6 @@ report 70206 "ADES_Sales Invoice - ADP V1.2"
                     {
                     }
                     column(ContactDetials; PhoneNum)
-                    {
-                    }
-                    column(ADES_TermsandConditions_SalesSetup__; SalesSetup."ADES_Sale Terms & Conditions")
                     {
                     }
                     dataitem(DimensionLoop1; "Integer")
@@ -1083,24 +1065,24 @@ report 70206 "ADES_Sales Invoice - ADP V1.2"
                 //CLEAR(WET29PctOnPriceExGST);
                 //CLEAR(WET29PctOnPriceExGSTTemp1);
                 //<<CSA.JR 12/09/18
-                SalesInvLine.Reset;
-                SalesInvLine.SetRange("Document No.", "No.");
-                if SalesInvLine.FindFirst then
-                    repeat
-                        TaxableGST := TaxableGST + (SalesInvLine."Amount Including VAT" - SalesInvLine.Amount);
-                    until SalesInvLine.Next = 0;
-                SalesInvLine.Reset;
-                SalesInvLine.SetRange("Document No.", "No.");
-                if SalesInvLine.FindFirst then
-                    repeat //>>CSA.JR 12/09/18
-                        if not WETLine(SalesInvLine."No.") then begin
-                            if SalesInvLine."VAT %" = 0 then //IF SalesInvLine."Amount Including VAT" - SalesInvLine.Amount = 0 THEN
-                                GSTFree := GSTFree + SalesInvLine."Amount Including VAT"
-                            else begin
-                                Taxable := Taxable + SalesInvLine.Amount;
-                            end;
-                        end;
-                    until SalesInvLine.Next = 0;
+                //  SalesInvLine.Reset;
+                /* SalesInvLine.SetRange("Document No.", "No.");
+                 if SalesInvLine.FindFirst then
+                     repeat
+                         TaxableGST := TaxableGST + (SalesInvLine."Amount Including VAT" - SalesInvLine.Amount);
+                     until SalesInvLine.Next = 0;
+                 SalesInvLine.Reset;
+                 SalesInvLine.SetRange("Document No.", "No.");
+                 if SalesInvLine.FindFirst then
+                     repeat //>>CSA.JR 12/09/18
+                         if not WETLine(SalesInvLine."No.") then begin
+                             if SalesInvLine."VAT %" = 0 then //IF SalesInvLine."Amount Including VAT" - SalesInvLine.Amount = 0 THEN
+                                 GSTFree := GSTFree + SalesInvLine."Amount Including VAT"
+                             else begin
+                                 Taxable := Taxable + SalesInvLine.Amount;
+                             end;
+                         end;
+                     until SalesInvLine.Next = 0;*/
                 PostedSalesInvLine.Reset;
                 PostedSalesInvLine.SetFilter("Document No.", "Sales Invoice Header"."No.");
                 PostedSalesInvLine.SetFilter(Description, '<>%1', ''); //mapa
@@ -1615,19 +1597,5 @@ report 70206 "ADES_Sales Invoice - ADP V1.2"
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));
-    end;
-
-    local procedure WETLine(GLAccNo: Code[20]): Boolean
-    var
-        GenPostSetup: Record "General Posting Setup";
-    begin
-        //>>CSA.JR 12/09/18
-        GenPostSetup.Reset;
-        GenPostSetup.SetRange("EN Sales WET Account", GLAccNo);
-        if GenPostSetup.FindFirst then
-            exit(true)
-        else
-            exit(false);
-        //<<CSA.JR 12/09/18
     end;
 }

@@ -71,7 +71,6 @@ report 70219 "ADES_Hist. Costing and Pricing"
                 ValueEntry.SETRANGE("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
                 ValueEntry.SETRANGE("Document Type", ValueEntry."Document Type"::"Sales Invoice");
                 ValueEntry.SETRANGE("Source Type", ValueEntry."Source Type"::Customer);
-                IF CustPriceGroup <> '' THEN ValueEntry.SETRANGE("ADES_Customer Price Group", CustPriceGroup);
                 IF ValueEntry.FINDSET THEN
                     REPEAT
                         TotalUnitCost := TotalUnitCost + (ValueEntry."Cost Amount (Actual)" * -1);

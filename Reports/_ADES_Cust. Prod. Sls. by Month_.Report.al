@@ -11,7 +11,7 @@ report 70203 "ADES_Cust. Prod. Sls. by Month"
         dataitem("Sales Invoice Line"; "Sales Invoice Line")
         {
             DataItemTableView = WHERE(Type = CONST(Item));
-            RequestFilterFields = "No.", "Sell-to Customer No.", "Document No.", "ADES_Salesperson Code", "Posting Date";
+            RequestFilterFields = "No.", "Sell-to Customer No.", "Document No.", "Posting Date";
 
             column(No_SalesInvoiceLine__; "No.")
             {

@@ -4876,7 +4876,6 @@ Cstr(Fields!TaxableGST.Value) + Chr(177) +
 Cstr(Fields!SalesHeaderAmountIncludingVATRnding.Value) + Chr(177) +
 Cstr(Fields!Taxable_TaxableGST__.Value) + Chr(177) +
 Cstr(Fields!GrandTotal__.Value) + Chr(177) +
-Cstr(Fields!ADES_TermsandConditions_SalesSetup__.Value) + Chr(177) +
 Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                               </Visibility>
                               <Style>
@@ -18394,7 +18393,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Code.GetData(101,1)</Value>
+                      <Value>=Code.GetData(99,1)</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -19868,7 +19867,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=FormatNumber(Code.GetData(98,1),2)</Value>
+                          <Value>=FormatNumber(Code.GetData(97,1),2)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>9pt</FontSize>
@@ -20012,7 +20011,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=FormatNumber(Code.GetData(95,1),2)</Value>
+                          <Value>=FormatNumber(Code.GetData(94,1),2)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>9pt</FontSize>
@@ -20046,7 +20045,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=FormatNumber(Code.GetData(96,1),2)</Value>
+                          <Value>=FormatNumber(Code.GetData(95,1),2)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>9pt</FontSize>
@@ -20576,12 +20575,6 @@ End Function</Code>
         <Field Name="PricesIncludVAT_SalesInvHdrCaption">
           <DataField>PricesIncludVAT_SalesInvHdrCaption</DataField>
         </Field>
-        <Field Name="CompInfoCreditCardSurcharge">
-          <DataField>CompInfoCreditCardSurcharge</DataField>
-        </Field>
-        <Field Name="CompInfoCreditCardSurchargeFormat">
-          <DataField>CompInfoCreditCardSurchargeFormat</DataField>
-        </Field>
         <Field Name="Name_CompanyInfo__">
           <DataField>Name_CompanyInfo__</DataField>
         </Field>
@@ -20599,21 +20592,6 @@ End Function</Code>
         </Field>
         <Field Name="PostCode_CompanyInfo__">
           <DataField>PostCode_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="CreditCardSurcharge_CompanyInfo__">
-          <DataField>CreditCardSurcharge_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="CreditCardSurcharge_CompanyInfo__Format">
-          <DataField>CreditCardSurcharge_CompanyInfo__Format</DataField>
-        </Field>
-        <Field Name="PhoneDepartment2_CompanyInfo__">
-          <DataField>PhoneDepartment2_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="FaxDepartment1_CompanyInfo__">
-          <DataField>FaxDepartment1_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="EmailDepartment2_CompanyInfo__">
-          <DataField>EmailDepartment2_CompanyInfo__</DataField>
         </Field>
         <Field Name="Taxable">
           <DataField>Taxable</DataField>
@@ -20674,9 +20652,6 @@ End Function</Code>
         </Field>
         <Field Name="ContactDetials">
           <DataField>ContactDetials</DataField>
-        </Field>
-        <Field Name="ADES_TermsandConditions_SalesSetup__">
-          <DataField>ADES_TermsandConditions_SalesSetup__</DataField>
         </Field>
         <Field Name="DimText">
           <DataField>DimText</DataField>

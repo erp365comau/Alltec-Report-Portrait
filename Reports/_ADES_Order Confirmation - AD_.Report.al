@@ -342,18 +342,6 @@ report 70213 "ADES_Order Confirmation - AD"
                     column(PostCode_CompanyInfo__; CompanyInfo."Post Code")
                     {
                     }
-                    column(CreditCardSurcharge_CompanyInfo__; CompanyInfo."EN Credit Card Surcharge")
-                    {
-                    }
-                    column(PhoneDepartment2_CompanyInfo__; CompanyInfo."EN Phone Department 2")
-                    {
-                    }
-                    column(FaxDepartment1_CompanyInfo__; CompanyInfo."EN Fax Department 1")
-                    {
-                    }
-                    column(EmailDepartment2_CompanyInfo__; CompanyInfo."EN Email Department 2")
-                    {
-                    }
                     column(DueDate_SalesHeader__; Format("Sales Header"."Due Date", 0, '<Day,2>/<Month,2>/<Year4>'))
                     {
                     }

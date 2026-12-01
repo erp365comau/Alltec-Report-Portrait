@@ -11,8 +11,8 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
     {
         dataitem("Sales Invoice Line"; "Sales Invoice Line")
         {
-            DataItemTableView = WHERE(Type=CONST(Item));
-            RequestFilterFields = "No.", "Sell-to Customer No.", "Document No.", "ADES_Salesperson Code", "Posting Date", "Location Code", "ADES_External Document No.";
+            DataItemTableView = WHERE(Type = CONST(Item));
+            RequestFilterFields = "No.", "Sell-to Customer No.", "Document No.", "Posting Date", "Location Code";
 
             column(No_SalesInvoiceLine__; "No.")
             {
@@ -65,9 +65,6 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
             column(ItemCategoryCode_SalesInvoiceLine__; "Item Category Code")
             {
             }
-            column(ENIndustryCode_InvCustomer__; Customer."EN Industry Code")
-            {
-            }
             column(SILLocationRec; LocationRec.Name) //LG
             {
             }
@@ -80,11 +77,11 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 CusPoGroup: Code[20];
             begin
                 SIH.GET("Document No.");
-                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.")THEN BEGIN
+                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.") THEN BEGIN
                     TempInvtBuffer.INIT;
-                    TempInvtBuffer."Item No.":="No.";
-                    TempInvtBuffer."Lot No.":="Sell-to Customer No.";
-                    TempInvtBuffer."Serial No.":="Document No.";
+                    TempInvtBuffer."Item No." := "No.";
+                    TempInvtBuffer."Lot No." := "Sell-to Customer No.";
+                    TempInvtBuffer."Serial No." := "Document No.";
                     TempInvtBuffer.INSERT;
                 END
                 ELSE
@@ -93,9 +90,9 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 CLEAR(SalesInvoiceHeader);
                 CLEAR(SalesPerson);
                 Clear(Customer);
-                IF SalesInvoiceHeader.GET("Document No.")THEN begin
-                    IF SalesPerson.GET(SalesInvoiceHeader."Salesperson Code")THEN;
-                    IF Customer.GET(SalesInvoiceHeader."Sell-to Customer No.")THEN;
+                IF SalesInvoiceHeader.GET("Document No.") THEN begin
+                    IF SalesPerson.GET(SalesInvoiceHeader."Salesperson Code") THEN;
+                    IF Customer.GET(SalesInvoiceHeader."Sell-to Customer No.") THEN;
                 END;
                 CLEAR(SalesRevenue);
                 CLEAR(CostAmount);
@@ -103,70 +100,68 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 ValueEntry.SETRANGE("Document No.", "Document No.");
                 ValueEntry.SETRANGE("Item No.", "No.");
                 ValueEntry.SETRANGE("Posting Date", "Posting Date");
-                IF ValueEntry.FINDSET THEN REPEAT SalesRevenue+=ValueEntry."Sales Amount (Actual)";
-                        CostAmount+=-ValueEntry."Cost Amount (Actual)";
+                IF ValueEntry.FINDSET THEN
+                    REPEAT
+                        SalesRevenue += ValueEntry."Sales Amount (Actual)";
+                        CostAmount += -ValueEntry."Cost Amount (Actual)";
                     UNTIL ValueEntry.NEXT = 0;
-                GPAmount:=SalesRevenue - CostAmount;
-                SalesRevenueTotal+=SalesRevenue;
-                CostAmountTotal+=CostAmount;
-                GPAmountTotal+=GPAmount;
+                GPAmount := SalesRevenue - CostAmount;
+                SalesRevenueTotal += SalesRevenue;
+                CostAmountTotal += CostAmount;
+                GPAmountTotal += GPAmount;
                 Clear(CusPoGroup);
                 if Customer."Customer Posting Group" = 'INTERCOMPANY' then begin
-                    CusPoGroup:='Polyseal';
-                    IF NOT SP.GET(CusPoGroup, '')THEN BEGIN
+                    CusPoGroup := 'Polyseal';
+                    IF NOT SP.GET(CusPoGroup, '') THEN BEGIN
                         SP.INIT;
-                        SP."Account No. 1":=CusPoGroup;
-                        SP."Account No. 2":='';
-                        sp."Amount 1":=SalesRevenue;
-                        sp."Amount 2":=GPAmount;
+                        SP."Account No. 1" := CusPoGroup;
+                        SP."Account No. 2" := '';
+                        sp."Amount 1" := SalesRevenue;
+                        sp."Amount 2" := GPAmount;
                         SP.INSERT;
                     END
-                    ELSE
-                    begin
-                        sp."Amount 1"+=SalesRevenue;
-                        sp."Amount 2"+=GPAmount;
+                    ELSE begin
+                        sp."Amount 1" += SalesRevenue;
+                        sp."Amount 2" += GPAmount;
                         sp.Modify();
                     end;
                 end
-                else
-                begin
-                    CusPoGroup:='Third Party';
-                    IF NOT SP.GET(CusPoGroup, "Location Code")THEN BEGIN
+                else begin
+                    CusPoGroup := 'Third Party';
+                    IF NOT SP.GET(CusPoGroup, "Location Code") THEN BEGIN
                         SP.INIT;
-                        SP."Account No. 1":=CusPoGroup;
-                        SP."Account No. 2":="Location Code";
-                        sp."Amount 1":=SalesRevenue;
-                        sp."Amount 2":=GPAmount;
+                        SP."Account No. 1" := CusPoGroup;
+                        SP."Account No. 2" := "Location Code";
+                        sp."Amount 1" := SalesRevenue;
+                        sp."Amount 2" := GPAmount;
                         SP.INSERT;
                     END
-                    ELSE
-                    begin
-                        sp."Amount 1"+=SalesRevenue;
-                        sp."Amount 2"+=GPAmount;
+                    ELSE begin
+                        sp."Amount 1" += SalesRevenue;
+                        sp."Amount 2" += GPAmount;
                         sp.Modify();
                     end;
                 end;
-                IF NOT CommonSP.GET(sp."Account No. 1", SP."Account No. 2")THEN BEGIN
+                IF NOT CommonSP.GET(sp."Account No. 1", SP."Account No. 2") THEN BEGIN
                     CommonSP.INIT;
-                    CommonSP."Account No. 1":=sp."Account No. 1";
-                    CommonSP."Account No. 2":=SP."Account No. 2";
-                    CommonSP."Amount 1":=SalesRevenue;
-                    CommonSP."Amount 2":=GPAmount;
+                    CommonSP."Account No. 1" := sp."Account No. 1";
+                    CommonSP."Account No. 2" := SP."Account No. 2";
+                    CommonSP."Amount 1" := SalesRevenue;
+                    CommonSP."Amount 2" := GPAmount;
                     CommonSP.INSERT;
                 END
-                ELSE
-                begin
-                    CommonSP."Amount 1"+=SalesRevenue;
-                    CommonSP."Amount 2"+=GPAmount;
+                ELSE begin
+                    CommonSP."Amount 1" += SalesRevenue;
+                    CommonSP."Amount 2" += GPAmount;
                     CommonSP.Modify();
                 end;
-                CurrentYear:=Date2DMY("Posting Date", 3);
+                CurrentYear := Date2DMY("Posting Date", 3);
             end;
         }
         dataitem("Sales Cr.Memo Line"; "Sales Cr.Memo Line")
         {
-            DataItemTableView = WHERE(Type=CONST(Item));
-            RequestFilterFields = "No.", "Sell-to Customer No.", "Document No.", "ADES_Salesperson Code", "Posting Date", "Location Code", "ADES_External Document No.";
+            DataItemTableView = WHERE(Type = CONST(Item));
+            RequestFilterFields = "No.", "Sell-to Customer No.", "Document No.", "Posting Date", "Location Code";
 
             column(No_SalesCrMemoLine__; "No.")
             {
@@ -213,9 +208,6 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
             column(ItemCategoryCode_SalesCreditLine__; "Item Category Code")
             {
             }
-            column(ENIndustryCode_CrCustomer__; Customer."EN Industry Code")
-            {
-            }
             column(SCMLocationRec; LocationRec.Name) //LG
             {
             }
@@ -226,11 +218,11 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 SCM: Record "Sales Cr.Memo Header";
                 CusPoGroup: Code[20];
             begin
-                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.")THEN BEGIN
+                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.") THEN BEGIN
                     TempInvtBuffer.INIT;
-                    TempInvtBuffer."Item No.":="No.";
-                    TempInvtBuffer."Lot No.":="Sell-to Customer No.";
-                    TempInvtBuffer."Serial No.":="Document No.";
+                    TempInvtBuffer."Item No." := "No.";
+                    TempInvtBuffer."Lot No." := "Sell-to Customer No.";
+                    TempInvtBuffer."Serial No." := "Document No.";
                     TempInvtBuffer.INSERT;
                 END
                 ELSE
@@ -239,9 +231,9 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 CLEAR(SalesCrMemoHeader);
                 CLEAR(SalesPerson);
                 CLEAR(Customer);
-                IF SalesCrMemoHeader.GET("Document No.")THEN begin
-                    IF SalesPerson.GET(SalesCrMemoHeader."Salesperson Code")THEN;
-                    IF Customer.GET(SalesCrMemoHeader."Sell-to Customer No.")THEN;
+                IF SalesCrMemoHeader.GET("Document No.") THEN begin
+                    IF SalesPerson.GET(SalesCrMemoHeader."Salesperson Code") THEN;
+                    IF Customer.GET(SalesCrMemoHeader."Sell-to Customer No.") THEN;
                 END;
                 CLEAR(CreditSalesRevenue);
                 CLEAR(CreditCostAmount);
@@ -249,81 +241,80 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 ValueEntry.SETRANGE("Document No.", "Document No.");
                 ValueEntry.SETRANGE("Item No.", "No.");
                 ValueEntry.SETRANGE("Posting Date", "Posting Date");
-                IF ValueEntry.FINDSET THEN REPEAT CreditSalesRevenue+=ValueEntry."Sales Amount (Actual)";
-                        CreditCostAmount+=-ValueEntry."Cost Amount (Actual)";
+                IF ValueEntry.FINDSET THEN
+                    REPEAT
+                        CreditSalesRevenue += ValueEntry."Sales Amount (Actual)";
+                        CreditCostAmount += -ValueEntry."Cost Amount (Actual)";
                     UNTIL ValueEntry.NEXT = 0;
-                CreditGPAmount:=CreditSalesRevenue - CreditCostAmount;
-                SalesRevenueTotal+=CreditSalesRevenue;
-                CostAmountTotal+=CreditCostAmount;
-                GPAmountTotal+=CreditGPAmount;
+                CreditGPAmount := CreditSalesRevenue - CreditCostAmount;
+                SalesRevenueTotal += CreditSalesRevenue;
+                CostAmountTotal += CreditCostAmount;
+                GPAmountTotal += CreditGPAmount;
                 Clear(CusPoGroup);
                 SCM.get("Sales Cr.Memo Line"."Document No.");
                 if Customer."Customer Posting Group" = 'INTERCOMPANY' then begin
-                    CusPoGroup:='Polyseal';
-                    IF NOT SP.GET(CusPoGroup, '')THEN BEGIN
+                    CusPoGroup := 'Polyseal';
+                    IF NOT SP.GET(CusPoGroup, '') THEN BEGIN
                         SP.INIT;
-                        SP."Account No. 1":=CusPoGroup;
-                        SP."Account No. 2":='';
-                        sp."Amount 1":=CreditSalesRevenue;
-                        sp."Amount 2":=(CreditSalesRevenue - CreditCostAmount);
+                        SP."Account No. 1" := CusPoGroup;
+                        SP."Account No. 2" := '';
+                        sp."Amount 1" := CreditSalesRevenue;
+                        sp."Amount 2" := (CreditSalesRevenue - CreditCostAmount);
                         SP.INSERT;
                     END
-                    ELSE
-                    begin
-                        sp."Amount 1"+=CreditSalesRevenue;
-                        sp."Amount 2"+=(CreditSalesRevenue - CreditCostAmount);
+                    ELSE begin
+                        sp."Amount 1" += CreditSalesRevenue;
+                        sp."Amount 2" += (CreditSalesRevenue - CreditCostAmount);
                         sp.Modify();
                     end;
                 end
-                else
-                begin
-                    CusPoGroup:='Third Party';
-                    IF NOT SP.GET(CusPoGroup, "Location Code")THEN BEGIN
+                else begin
+                    CusPoGroup := 'Third Party';
+                    IF NOT SP.GET(CusPoGroup, "Location Code") THEN BEGIN
                         SP.INIT;
-                        SP."Account No. 1":=CusPoGroup;
-                        SP."Account No. 2":="Location Code";
-                        sp."Amount 1":=CreditSalesRevenue;
-                        sp."Amount 2":=(CreditSalesRevenue - CreditCostAmount);
+                        SP."Account No. 1" := CusPoGroup;
+                        SP."Account No. 2" := "Location Code";
+                        sp."Amount 1" := CreditSalesRevenue;
+                        sp."Amount 2" := (CreditSalesRevenue - CreditCostAmount);
                         SP.INSERT;
                     END
-                    ELSE
-                    begin
-                        sp."Amount 1"+=CreditSalesRevenue;
-                        sp."Amount 2"+=(CreditSalesRevenue - CreditCostAmount);
+                    ELSE begin
+                        sp."Amount 1" += CreditSalesRevenue;
+                        sp."Amount 2" += (CreditSalesRevenue - CreditCostAmount);
                         sp.Modify();
                     end;
                 end;
-                IF NOT CommonSP.GET(sp."Account No. 1", SP."Account No. 2")THEN BEGIN
+                IF NOT CommonSP.GET(sp."Account No. 1", SP."Account No. 2") THEN BEGIN
                     CommonSP.INIT;
-                    CommonSP."Account No. 1":=sp."Account No. 1";
-                    CommonSP."Account No. 2":=SP."Account No. 2";
-                    CommonSP."Amount 1":=CreditSalesRevenue;
-                    CommonSP."Amount 2":=(CreditSalesRevenue - CreditCostAmount);
+                    CommonSP."Account No. 1" := sp."Account No. 1";
+                    CommonSP."Account No. 2" := SP."Account No. 2";
+                    CommonSP."Amount 1" := CreditSalesRevenue;
+                    CommonSP."Amount 2" := (CreditSalesRevenue - CreditCostAmount);
                     CommonSP.INSERT;
                 END
-                ELSE
-                begin
-                    CommonSP."Amount 1"+=CreditSalesRevenue;
-                    CommonSP."Amount 2"+=(CreditSalesRevenue - CreditCostAmount);
+                ELSE begin
+                    CommonSP."Amount 1" += CreditSalesRevenue;
+                    CommonSP."Amount 2" += (CreditSalesRevenue - CreditCostAmount);
                     CommonSP.Modify();
                 end;
-                CurrentYear:=Date2DMY("Posting Date", 3);
+                CurrentYear := Date2DMY("Posting Date", 3);
             end;
+
             trigger OnPreDataItem()
             begin
                 TempInvtBuffer.Reset;
                 TempInvtBuffer.DeleteAll;
-            /* if "Sales Invoice Line".GetFilter("No.") <> '' then
-                        SetRange("No.", "Sales Invoice Line".GetFilter("No."));
+                /* if "Sales Invoice Line".GetFilter("No.") <> '' then
+                            SetRange("No.", "Sales Invoice Line".GetFilter("No."));
 
-                    if "Sales Invoice Line".GetFilter("Sell-to Customer No.") <> '' then
-                        SetRange("Sell-to Customer No.", "Sales Invoice Line".GetFilter("Sell-to Customer No."));
+                        if "Sales Invoice Line".GetFilter("Sell-to Customer No.") <> '' then
+                            SetRange("Sell-to Customer No.", "Sales Invoice Line".GetFilter("Sell-to Customer No."));
 
-                    if "Sales Invoice Line".GetFilter("ADES_Salesperson Code") <> '' then
-                        SetRange("ADES_Salesperson Code", "Sales Invoice Line".GetFilter("ADES_Salesperson Code"));
+                        if "Sales Invoice Line".GetFilter("ADES_Salesperson Code") <> '' then
+                            SetRange("ADES_Salesperson Code", "Sales Invoice Line".GetFilter("ADES_Salesperson Code"));
 
-                    if "Sales Invoice Line".GetFilter("Posting Date") <> '' then
-                        SetFilter("Posting Date", "Sales Invoice Line".GetFilter("Posting Date")); */
+                        if "Sales Invoice Line".GetFilter("Posting Date") <> '' then
+                            SetFilter("Posting Date", "Sales Invoice Line".GetFilter("Posting Date")); */
             end;
         }
         dataitem("Prev Sales Invoice Line"; "Sales Invoice Line")
@@ -341,11 +332,11 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 CusPoGroup: Code[20];
             begin
                 SIH.GET("Document No.");
-                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.")THEN BEGIN
+                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.") THEN BEGIN
                     TempInvtBuffer.INIT;
-                    TempInvtBuffer."Item No.":="No.";
-                    TempInvtBuffer."Lot No.":="Sell-to Customer No.";
-                    TempInvtBuffer."Serial No.":="Document No.";
+                    TempInvtBuffer."Item No." := "No.";
+                    TempInvtBuffer."Lot No." := "Sell-to Customer No.";
+                    TempInvtBuffer."Serial No." := "Document No.";
                     TempInvtBuffer.INSERT;
                 END
                 ELSE
@@ -354,9 +345,9 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 CLEAR(SalesInvoiceHeader);
                 CLEAR(SalesPerson);
                 Clear(Customer);
-                IF SalesInvoiceHeader.GET("Document No.")THEN begin
-                    IF SalesPerson.GET(SalesInvoiceHeader."Salesperson Code")THEN;
-                    IF Customer.GET(SalesInvoiceHeader."Sell-to Customer No.")THEN;
+                IF SalesInvoiceHeader.GET("Document No.") THEN begin
+                    IF SalesPerson.GET(SalesInvoiceHeader."Salesperson Code") THEN;
+                    IF Customer.GET(SalesInvoiceHeader."Sell-to Customer No.") THEN;
                 END;
                 CLEAR(PrevSPSalesRevenue);
                 CLEAR(PrevSPCostAmount);
@@ -364,69 +355,68 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 ValueEntry.SETRANGE("Document No.", "Document No.");
                 ValueEntry.SETRANGE("Item No.", "No.");
                 ValueEntry.SETRANGE("Posting Date", "Posting Date");
-                IF ValueEntry.FINDSET THEN REPEAT PrevSPSalesRevenue+=ValueEntry."Sales Amount (Actual)";
-                        PrevSPCostAmount+=-ValueEntry."Cost Amount (Actual)";
+                IF ValueEntry.FINDSET THEN
+                    REPEAT
+                        PrevSPSalesRevenue += ValueEntry."Sales Amount (Actual)";
+                        PrevSPCostAmount += -ValueEntry."Cost Amount (Actual)";
                     UNTIL ValueEntry.NEXT = 0;
-                PrevSPGPAmount:=PrevSPSalesRevenue - PrevSPCostAmount;
-                PrevSPSalesRevenueTotal+=PrevSPSalesRevenue;
-                PrevSPCostAmountTotal+=PrevSPCostAmount;
-                PrevSPGPAmountTotal+=PrevSPGPAmount;
+                PrevSPGPAmount := PrevSPSalesRevenue - PrevSPCostAmount;
+                PrevSPSalesRevenueTotal += PrevSPSalesRevenue;
+                PrevSPCostAmountTotal += PrevSPCostAmount;
+                PrevSPGPAmountTotal += PrevSPGPAmount;
                 Clear(CusPoGroup);
                 if Customer."Customer Posting Group" = 'INTERCOMPANY' then begin
-                    CusPoGroup:='Polyseal';
-                    IF NOT PrevSP.GET(CusPoGroup, '')THEN BEGIN
+                    CusPoGroup := 'Polyseal';
+                    IF NOT PrevSP.GET(CusPoGroup, '') THEN BEGIN
                         PrevSP.INIT;
-                        PrevSP."Account No. 1":=CusPoGroup;
-                        PrevSP."Account No. 2":='';
-                        PrevSP."Amount 1":=PrevSPSalesRevenue;
-                        PrevSP."Amount 2":=PrevSPGPAmount;
+                        PrevSP."Account No. 1" := CusPoGroup;
+                        PrevSP."Account No. 2" := '';
+                        PrevSP."Amount 1" := PrevSPSalesRevenue;
+                        PrevSP."Amount 2" := PrevSPGPAmount;
                         PrevSP.INSERT;
                     END
-                    ELSE
-                    begin
-                        PrevSP."Amount 1"+=PrevSPSalesRevenue;
-                        PrevSP."Amount 2"+=PrevSPGPAmount;
+                    ELSE begin
+                        PrevSP."Amount 1" += PrevSPSalesRevenue;
+                        PrevSP."Amount 2" += PrevSPGPAmount;
                         PrevSP.Modify();
                     end;
                 end
-                else
-                begin
-                    CusPoGroup:='Third Party';
-                    IF NOT PrevSP.GET(CusPoGroup, "Location Code")THEN BEGIN
+                else begin
+                    CusPoGroup := 'Third Party';
+                    IF NOT PrevSP.GET(CusPoGroup, "Location Code") THEN BEGIN
                         PrevSP.INIT;
-                        PrevSP."Account No. 1":=CusPoGroup;
-                        PrevSP."Account No. 2":="Location Code";
-                        PrevSP."Amount 1":=PrevSPSalesRevenue;
-                        PrevSP."Amount 2":=PrevSPGPAmount;
+                        PrevSP."Account No. 1" := CusPoGroup;
+                        PrevSP."Account No. 2" := "Location Code";
+                        PrevSP."Amount 1" := PrevSPSalesRevenue;
+                        PrevSP."Amount 2" := PrevSPGPAmount;
                         PrevSP.INSERT;
                     END
-                    ELSE
-                    begin
-                        PrevSP."Amount 1"+=PrevSPSalesRevenue;
-                        PrevSP."Amount 2"+=PrevSPGPAmount;
+                    ELSE begin
+                        PrevSP."Amount 1" += PrevSPSalesRevenue;
+                        PrevSP."Amount 2" += PrevSPGPAmount;
                         PrevSP.Modify();
                     end;
                 end;
-                IF NOT CommonSP.GET(PrevSP."Account No. 1", PrevSP."Account No. 2")THEN BEGIN
+                IF NOT CommonSP.GET(PrevSP."Account No. 1", PrevSP."Account No. 2") THEN BEGIN
                     CommonSP.INIT;
-                    CommonSP."Account No. 1":=PrevSP."Account No. 1";
-                    CommonSP."Account No. 2":=PrevSP."Account No. 2";
-                    CommonSP."Amount 1":=PrevSPSalesRevenue * -1;
-                    CommonSP."Amount 2":=PrevSPGPAmount * -1;
-                    CommonSP."Amount 3":=PrevSP."Amount 1";
-                    CommonSP."Amount 4":=PrevSP."Amount 2";
+                    CommonSP."Account No. 1" := PrevSP."Account No. 1";
+                    CommonSP."Account No. 2" := PrevSP."Account No. 2";
+                    CommonSP."Amount 1" := PrevSPSalesRevenue * -1;
+                    CommonSP."Amount 2" := PrevSPGPAmount * -1;
+                    CommonSP."Amount 3" := PrevSP."Amount 1";
+                    CommonSP."Amount 4" := PrevSP."Amount 2";
                     CommonSP.INSERT;
                 END
-                ELSE
-                begin
-                    CommonSP."Amount 1"-=PrevSPSalesRevenue;
-                    CommonSP."Amount 2"-=PrevSPGPAmount;
-                    CommonSP."Amount 3":=PrevSP."Amount 1";
-                    CommonSP."Amount 4":=PrevSP."Amount 2";
+                ELSE begin
+                    CommonSP."Amount 1" -= PrevSPSalesRevenue;
+                    CommonSP."Amount 2" -= PrevSPGPAmount;
+                    CommonSP."Amount 3" := PrevSP."Amount 1";
+                    CommonSP."Amount 4" := PrevSP."Amount 2";
                     CommonSP.Modify();
                 end;
-                PreviousYear:=Date2DMY("Posting Date", 3);
+                PreviousYear := Date2DMY("Posting Date", 3);
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange("Posting Date", CalcDate('<-1Y>', FromDate), CalcDate('<-1Y>', ToDate));
@@ -443,11 +433,11 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 SCM: Record "Sales Cr.Memo Header";
                 CusPoGroup: Code[20];
             begin
-                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.")THEN BEGIN
+                IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Sell-to Customer No.", "Document No.") THEN BEGIN
                     TempInvtBuffer.INIT;
-                    TempInvtBuffer."Item No.":="No.";
-                    TempInvtBuffer."Lot No.":="Sell-to Customer No.";
-                    TempInvtBuffer."Serial No.":="Document No.";
+                    TempInvtBuffer."Item No." := "No.";
+                    TempInvtBuffer."Lot No." := "Sell-to Customer No.";
+                    TempInvtBuffer."Serial No." := "Document No.";
                     TempInvtBuffer.INSERT;
                 END
                 ELSE
@@ -456,9 +446,9 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 CLEAR(SalesCrMemoHeader);
                 CLEAR(SalesPerson);
                 CLEAR(Customer);
-                IF SalesCrMemoHeader.GET("Document No.")THEN begin
-                    IF SalesPerson.GET(SalesCrMemoHeader."Salesperson Code")THEN;
-                    IF Customer.GET(SalesCrMemoHeader."Sell-to Customer No.")THEN;
+                IF SalesCrMemoHeader.GET("Document No.") THEN begin
+                    IF SalesPerson.GET(SalesCrMemoHeader."Salesperson Code") THEN;
+                    IF Customer.GET(SalesCrMemoHeader."Sell-to Customer No.") THEN;
                 END;
                 CLEAR(PrevSPCreditSalesRevenue);
                 CLEAR(PrevSPCreditCostAmount);
@@ -466,94 +456,97 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
                 ValueEntry.SETRANGE("Document No.", "Document No.");
                 ValueEntry.SETRANGE("Item No.", "No.");
                 ValueEntry.SETRANGE("Posting Date", "Posting Date");
-                IF ValueEntry.FINDSET THEN REPEAT PrevSPCreditSalesRevenue+=ValueEntry."Sales Amount (Actual)";
-                        PrevSPCreditCostAmount+=-ValueEntry."Cost Amount (Actual)";
+                IF ValueEntry.FINDSET THEN
+                    REPEAT
+                        PrevSPCreditSalesRevenue += ValueEntry."Sales Amount (Actual)";
+                        PrevSPCreditCostAmount += -ValueEntry."Cost Amount (Actual)";
                     UNTIL ValueEntry.NEXT = 0;
-                PrevSPCreditGPAmount:=PrevSPCreditSalesRevenue - PrevSPCreditCostAmount;
-                PrevSPSalesRevenueTotal+=PrevSPCreditSalesRevenue;
-                PrevSPCostAmountTotal+=PrevSPCreditCostAmount;
-                PrevSPGPAmountTotal+=PrevSPCreditGPAmount;
+                PrevSPCreditGPAmount := PrevSPCreditSalesRevenue - PrevSPCreditCostAmount;
+                PrevSPSalesRevenueTotal += PrevSPCreditSalesRevenue;
+                PrevSPCostAmountTotal += PrevSPCreditCostAmount;
+                PrevSPGPAmountTotal += PrevSPCreditGPAmount;
                 Clear(CusPoGroup);
                 SCM.get("Sales Cr.Memo Line"."Document No.");
                 if Customer."Customer Posting Group" = 'INTERCOMPANY' then begin
-                    CusPoGroup:='Polyseal';
-                    IF NOT PrevSP.GET(CusPoGroup, '')THEN BEGIN
+                    CusPoGroup := 'Polyseal';
+                    IF NOT PrevSP.GET(CusPoGroup, '') THEN BEGIN
                         PrevSP.INIT;
-                        PrevSP."Account No. 1":=CusPoGroup;
-                        PrevSP."Account No. 2":='';
-                        PrevSP."Amount 1":=PrevSPCreditSalesRevenue;
-                        PrevSP."Amount 2":=PrevSPCreditGPAmount;
+                        PrevSP."Account No. 1" := CusPoGroup;
+                        PrevSP."Account No. 2" := '';
+                        PrevSP."Amount 1" := PrevSPCreditSalesRevenue;
+                        PrevSP."Amount 2" := PrevSPCreditGPAmount;
                         PrevSP.INSERT;
                     END
-                    ELSE
-                    begin
-                        PrevSP."Amount 1"+=PrevSPCreditSalesRevenue;
-                        PrevSP."Amount 2"+=PrevSPCreditGPAmount;
+                    ELSE begin
+                        PrevSP."Amount 1" += PrevSPCreditSalesRevenue;
+                        PrevSP."Amount 2" += PrevSPCreditGPAmount;
                         PrevSP.Modify();
                     end;
                 end
-                else
-                begin
-                    CusPoGroup:='Third Party';
-                    IF NOT PrevSP.GET(CusPoGroup, "Location Code")THEN BEGIN
+                else begin
+                    CusPoGroup := 'Third Party';
+                    IF NOT PrevSP.GET(CusPoGroup, "Location Code") THEN BEGIN
                         PrevSP.INIT;
-                        PrevSP."Account No. 1":=CusPoGroup;
-                        PrevSP."Account No. 2":="Location Code";
-                        PrevSP."Amount 1":=PrevSPCreditSalesRevenue;
-                        PrevSP."Amount 2":=PrevSPCreditGPAmount;
+                        PrevSP."Account No. 1" := CusPoGroup;
+                        PrevSP."Account No. 2" := "Location Code";
+                        PrevSP."Amount 1" := PrevSPCreditSalesRevenue;
+                        PrevSP."Amount 2" := PrevSPCreditGPAmount;
                         PrevSP.INSERT;
                     END
-                    ELSE
-                    begin
-                        PrevSP."Amount 1"+=PrevSPCreditSalesRevenue;
-                        PrevSP."Amount 2"+=PrevSPCreditGPAmount;
+                    ELSE begin
+                        PrevSP."Amount 1" += PrevSPCreditSalesRevenue;
+                        PrevSP."Amount 2" += PrevSPCreditGPAmount;
                         PrevSP.Modify();
                     end;
                 end;
-                IF NOT CommonSP.GET(PrevSP."Account No. 1", PrevSP."Account No. 2")THEN BEGIN
+                IF NOT CommonSP.GET(PrevSP."Account No. 1", PrevSP."Account No. 2") THEN BEGIN
                     CommonSP.INIT;
-                    CommonSP."Account No. 1":=PrevSP."Account No. 1";
-                    CommonSP."Account No. 2":=PrevSP."Account No. 2";
-                    CommonSP."Amount 1":=PrevSPCreditSalesRevenue * -1;
-                    CommonSP."Amount 2":=PrevSPCreditGPAmount * -1;
-                    if PrevSP."Amount 1" <> 0 then CommonSP."Amount 3":=PrevSP."Amount 1"
+                    CommonSP."Account No. 1" := PrevSP."Account No. 1";
+                    CommonSP."Account No. 2" := PrevSP."Account No. 2";
+                    CommonSP."Amount 1" := PrevSPCreditSalesRevenue * -1;
+                    CommonSP."Amount 2" := PrevSPCreditGPAmount * -1;
+                    if PrevSP."Amount 1" <> 0 then
+                        CommonSP."Amount 3" := PrevSP."Amount 1"
                     else
                         exit;
-                    if PrevSP."Amount 2" <> 0 then CommonSP."Amount 4":=PrevSP."Amount 2"
+                    if PrevSP."Amount 2" <> 0 then
+                        CommonSP."Amount 4" := PrevSP."Amount 2"
                     else
                         exit;
                     CommonSP.INSERT;
                 END
-                ELSE
-                begin
-                    CommonSP."Amount 1"-=PrevSPCreditSalesRevenue;
-                    CommonSP."Amount 2"-=PrevSPCreditGPAmount;
-                    if PrevSP."Amount 1" <> 0 then CommonSP."Amount 3":=PrevSP."Amount 1"
+                ELSE begin
+                    CommonSP."Amount 1" -= PrevSPCreditSalesRevenue;
+                    CommonSP."Amount 2" -= PrevSPCreditGPAmount;
+                    if PrevSP."Amount 1" <> 0 then
+                        CommonSP."Amount 3" := PrevSP."Amount 1"
                     else
                         exit;
-                    if PrevSP."Amount 2" <> 0 then CommonSP."Amount 4":=PrevSP."Amount 2"
+                    if PrevSP."Amount 2" <> 0 then
+                        CommonSP."Amount 4" := PrevSP."Amount 2"
                     else
                         exit;
                     CommonSP.Modify();
                 end;
-                PreviousYear:=Date2DMY("Posting Date", 3);
+                PreviousYear := Date2DMY("Posting Date", 3);
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange("Posting Date", CalcDate('<-1Y>', FromDate), CalcDate('<-1Y>', ToDate));
                 TempInvtBuffer.Reset;
                 TempInvtBuffer.DeleteAll;
-            /* if "Sales Invoice Line".GetFilter("No.") <> '' then
-                        SetRange("No.", "Sales Invoice Line".GetFilter("No."));
+                /* if "Sales Invoice Line".GetFilter("No.") <> '' then
+                            SetRange("No.", "Sales Invoice Line".GetFilter("No."));
 
-                    if "Sales Invoice Line".GetFilter("Sell-to Customer No.") <> '' then
-                        SetRange("Sell-to Customer No.", "Sales Invoice Line".GetFilter("Sell-to Customer No."));
+                        if "Sales Invoice Line".GetFilter("Sell-to Customer No.") <> '' then
+                            SetRange("Sell-to Customer No.", "Sales Invoice Line".GetFilter("Sell-to Customer No."));
 
-                    if "Sales Invoice Line".GetFilter("ADES_Salesperson Code") <> '' then
-                        SetRange("ADES_Salesperson Code", "Sales Invoice Line".GetFilter("ADES_Salesperson Code"));
+                        if "Sales Invoice Line".GetFilter("ADES_Salesperson Code") <> '' then
+                            SetRange("ADES_Salesperson Code", "Sales Invoice Line".GetFilter("ADES_Salesperson Code"));
 
-                    if "Sales Invoice Line".GetFilter("Posting Date") <> '' then
-                        SetFilter("Posting Date", "Sales Invoice Line".GetFilter("Posting Date")); */
+                        if "Sales Invoice Line".GetFilter("Posting Date") <> '' then
+                            SetFilter("Posting Date", "Sales Invoice Line".GetFilter("Posting Date")); */
             end;
         }
         dataitem(CusProGroup; "Integer")
@@ -577,10 +570,12 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
             }
             trigger OnAfterGetRecord()
             begin
-                if Number = 1 then sp.Find('-')
+                if Number = 1 then
+                    sp.Find('-')
                 else
                     sp.Next();
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange(Number, 1, sp.Count);
@@ -607,10 +602,12 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
             }
             trigger OnAfterGetRecord()
             begin
-                if Number = 1 then Prevsp.Find('-')
+                if Number = 1 then
+                    Prevsp.Find('-')
                 else
                     Prevsp.Next();
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange(Number, 1, Prevsp.Count);
@@ -643,10 +640,12 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
             }
             trigger OnAfterGetRecord()
             begin
-                if Number = 1 then CommonSP.Find('-')
+                if Number = 1 then
+                    CommonSP.Find('-')
                 else
                     CommonSP.Next();
             end;
+
             trigger OnPreDataItem()
             begin
                 SetRange(Number, 1, CommonSP.Count);
@@ -654,7 +653,7 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
         }
         dataitem(Total; "Integer")
         {
-            DataItemTableView = sorting(Number)WHERE(Number=CONST(1));
+            DataItemTableView = sorting(Number) WHERE(Number = CONST(1));
 
             column(SalesRevenueTotal__; SalesRevenueTotal)
             {
@@ -698,44 +697,46 @@ report 70200 "ADES_Prod. Sales By Cust. Inv."
     }
     trigger OnPreReport()
     begin
-        if("Sales Invoice Line".GetFilter("Posting Date") = '') OR ("Sales Cr.Memo Line".GetFilter("Posting Date") = '')then if not Confirm('No filters applied for date. Do you want to proceed?')then CurrReport.Quit;
-        FromDate:="Sales Invoice Line".GetRangeMin("Posting Date");
-        ToDate:="Sales Invoice Line".GetRangeMax("Posting Date");
-        PreviousFromDate:=CalcDate('<-1Y>', FromDate);
-        CurrentYear:=Date2DMY(FromDate, 3);
-        PreviousYear:=Date2DMY(PreviousFromDate, 3);
+        if ("Sales Invoice Line".GetFilter("Posting Date") = '') OR ("Sales Cr.Memo Line".GetFilter("Posting Date") = '') then if not Confirm('No filters applied for date. Do you want to proceed?') then CurrReport.Quit;
+        FromDate := "Sales Invoice Line".GetRangeMin("Posting Date");
+        ToDate := "Sales Invoice Line".GetRangeMax("Posting Date");
+        PreviousFromDate := CalcDate('<-1Y>', FromDate);
+        CurrentYear := Date2DMY(FromDate, 3);
+        PreviousYear := Date2DMY(PreviousFromDate, 3);
         sp.DeleteAll();
     end;
-    var SalesInvoiceHeader: Record 112;
-    SalesPerson: Record 13;
-    LocationRec: Record Location;
-    CostAmount: Decimal;
-    SalesRevenue: Decimal;
-    GPAmount: Decimal;
-    SalesRevenueTotal: Decimal;
-    CostAmountTotal: Decimal;
-    GPAmountTotal: Decimal;
-    TempInvtBuffer: Record 307 temporary;
-    SalesCrMemoHeader: Record "Sales Cr.Memo Header";
-    CreditSalesRevenue: Decimal;
-    CreditCostAmount: Decimal;
-    CreditGPAmount: Decimal;
-    Customer: Record Customer;
-    PrevSPCostAmount: Decimal;
-    PrevSPSalesRevenue: Decimal;
-    PrevSPGPAmount: Decimal;
-    PrevSPSalesRevenueTotal: Decimal;
-    PrevSPCostAmountTotal: Decimal;
-    PrevSPGPAmountTotal: Decimal;
-    PrevSPCreditSalesRevenue: Decimal;
-    PrevSPCreditCostAmount: Decimal;
-    PrevSPCreditGPAmount: Decimal;
-    FromDate: Date;
-    ToDate: Date;
-    CurrentYear: Integer;
-    PreviousYear: Integer;
-    PreviousFromDate: Date;
-    SP: Record "Job Buffer" temporary;
-    PrevSP: Record "Job Buffer" temporary;
-    CommonSP: Record "Job Buffer" temporary;
+
+    var
+        SalesInvoiceHeader: Record 112;
+        SalesPerson: Record 13;
+        LocationRec: Record Location;
+        CostAmount: Decimal;
+        SalesRevenue: Decimal;
+        GPAmount: Decimal;
+        SalesRevenueTotal: Decimal;
+        CostAmountTotal: Decimal;
+        GPAmountTotal: Decimal;
+        TempInvtBuffer: Record 307 temporary;
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        CreditSalesRevenue: Decimal;
+        CreditCostAmount: Decimal;
+        CreditGPAmount: Decimal;
+        Customer: Record Customer;
+        PrevSPCostAmount: Decimal;
+        PrevSPSalesRevenue: Decimal;
+        PrevSPGPAmount: Decimal;
+        PrevSPSalesRevenueTotal: Decimal;
+        PrevSPCostAmountTotal: Decimal;
+        PrevSPGPAmountTotal: Decimal;
+        PrevSPCreditSalesRevenue: Decimal;
+        PrevSPCreditCostAmount: Decimal;
+        PrevSPCreditGPAmount: Decimal;
+        FromDate: Date;
+        ToDate: Date;
+        CurrentYear: Integer;
+        PreviousYear: Integer;
+        PreviousFromDate: Date;
+        SP: Record "Job Buffer" temporary;
+        PrevSP: Record "Job Buffer" temporary;
+        CommonSP: Record "Job Buffer" temporary;
 }

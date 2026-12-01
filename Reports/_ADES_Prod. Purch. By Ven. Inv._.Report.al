@@ -6,7 +6,7 @@ report 70221 "ADES_Prod. Purch. By Ven. Inv."
     RDLCLayout = './Reports/Rep70221.ADES_ProductPurchaseByVendorInvoiceForPurchases.rdl';
     UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
-    Permissions = tabledata Vendor=r;
+    Permissions = tabledata Vendor = r;
 
     dataset
     {
@@ -16,8 +16,8 @@ report 70221 "ADES_Prod. Purch. By Ven. Inv."
 
             dataitem("Purch. Inv. Line"; "Purch. Inv. Line")
             {
-                DataItemTableView = WHERE(Type=CONST(Item));
-                DataItemLink = "Buy-from Vendor No."=field("No.");
+                DataItemTableView = WHERE(Type = CONST(Item));
+                DataItemLink = "Buy-from Vendor No." = field("No.");
                 RequestFilterFields = "No.", "Buy-from Vendor No.", "Document No.", "Posting Date";
 
                 column(PostingDate_PurchInvLine__; "Posting Date")
@@ -70,25 +70,26 @@ report 70221 "ADES_Prod. Purch. By Ven. Inv."
                 }
                 trigger OnAfterGetRecord();
                 begin
-                    IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Buy-from Vendor No.", "Document No.")THEN BEGIN
+                    IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Buy-from Vendor No.", "Document No.") THEN BEGIN
                         TempInvtBuffer.INIT;
-                        TempInvtBuffer."Item No.":="No.";
-                        TempInvtBuffer."Lot No.":="Buy-from Vendor No.";
-                        TempInvtBuffer."Serial No.":="Document No.";
+                        TempInvtBuffer."Item No." := "No.";
+                        TempInvtBuffer."Lot No." := "Buy-from Vendor No.";
+                        TempInvtBuffer."Serial No." := "Document No.";
                         TempInvtBuffer.INSERT;
                     END
                     ELSE
                         CurrReport.SKIP;
-                    if not PurchInvHeader.Get("Document No.")then Clear(PurchInvHeader);
+                    if not PurchInvHeader.Get("Document No.") then Clear(PurchInvHeader);
                 end;
+
                 trigger OnPreDataItem()
                 begin
                 end;
             }
             dataitem("Purch. Cr. Memo Line"; "Purch. Cr. Memo Line")
             {
-                DataItemTableView = WHERE(Type=CONST(Item));
-                DataItemLink = "Buy-from Vendor No."=field("No.");
+                DataItemTableView = WHERE(Type = CONST(Item));
+                DataItemLink = "Buy-from Vendor No." = field("No.");
                 RequestFilterFields = "No.", "Buy-from Vendor No.", "Document No.", "Posting Date";
 
                 column(PostingDate_PurchCrMemoLine__; "Posting Date")
@@ -135,17 +136,18 @@ report 70221 "ADES_Prod. Purch. By Ven. Inv."
                 }
                 trigger OnAfterGetRecord();
                 begin
-                    IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Buy-from Vendor No.", "Document No.")THEN BEGIN
+                    IF NOT TempInvtBuffer.GET("No.", '', 0, '', '', "Buy-from Vendor No.", "Document No.") THEN BEGIN
                         TempInvtBuffer.INIT;
-                        TempInvtBuffer."Item No.":="No.";
-                        TempInvtBuffer."Lot No.":="Buy-from Vendor No.";
-                        TempInvtBuffer."Serial No.":="Document No.";
+                        TempInvtBuffer."Item No." := "No.";
+                        TempInvtBuffer."Lot No." := "Buy-from Vendor No.";
+                        TempInvtBuffer."Serial No." := "Document No.";
                         TempInvtBuffer.INSERT;
                     END
                     ELSE
                         CurrReport.SKIP;
-                    if not PurchCrMemoHdr.Get("Document No.")then Clear(PurchCrMemoHdr);
+                    if not PurchCrMemoHdr.Get("Document No.") then Clear(PurchCrMemoHdr);
                 end;
+
                 trigger OnPreDataItem()
                 begin
                     TempInvtBuffer.Reset;
@@ -154,16 +156,8 @@ report 70221 "ADES_Prod. Purch. By Ven. Inv."
             }
             dataitem(Total; Integer)
             {
-                DataItemTableView = sorting(Number)WHERE(Number=CONST(1));
+                DataItemTableView = sorting(Number) WHERE(Number = CONST(1));
             }
-            trigger OnPreDataItem()
-            begin
-                if UserSetup.Get(UserId)then begin
-                    if UserSetup."EN Salesperson Code" <> '' then SetFilter("Purchaser Code", UserSetup."EN Salesperson Code");
-                    if UserSetup."ADES_Location Code" <> '' then SetFilter("Location Code", UserSetup."ADES_Location Code");
-                    if UserSetup."EN County" <> '' then SetFilter(County, UserSetup."EN County");
-                end;
-            end;
         }
     }
     requestpage
@@ -182,10 +176,11 @@ report 70221 "ADES_Prod. Purch. By Ven. Inv."
     }
     trigger OnPreReport()
     begin
-        if("Purch. Inv. Line".GetFilter("Posting Date") = '') OR ("Purch. Cr. Memo Line".GetFilter("Posting Date") = '')then if not Confirm('No filters applied for date. Do you want to proceed?')then CurrReport.Quit;
+        if ("Purch. Inv. Line".GetFilter("Posting Date") = '') OR ("Purch. Cr. Memo Line".GetFilter("Posting Date") = '') then if not Confirm('No filters applied for date. Do you want to proceed?') then CurrReport.Quit;
     end;
-    var PurchInvHeader: Record "Purch. Inv. Header";
-    TempInvtBuffer: Record 307 temporary;
-    PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
-    UserSetup: Record "User Setup";
+
+    var
+        PurchInvHeader: Record "Purch. Inv. Header";
+        TempInvtBuffer: Record 307 temporary;
+        PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
 }

@@ -4391,21 +4391,6 @@ End Function
         <Field Name="PostCode_CompanyInfo__">
           <DataField>PostCode_CompanyInfo__</DataField>
         </Field>
-        <Field Name="CreditCardSurcharge_CompanyInfo__">
-          <DataField>CreditCardSurcharge_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="CreditCardSurcharge_CompanyInfo__Format">
-          <DataField>CreditCardSurcharge_CompanyInfo__Format</DataField>
-        </Field>
-        <Field Name="PhoneDepartment2_CompanyInfo__">
-          <DataField>PhoneDepartment2_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="FaxDepartment1_CompanyInfo__">
-          <DataField>FaxDepartment1_CompanyInfo__</DataField>
-        </Field>
-        <Field Name="EmailDepartment2_CompanyInfo__">
-          <DataField>EmailDepartment2_CompanyInfo__</DataField>
-        </Field>
         <Field Name="DueDate_SalesHeader__">
           <DataField>DueDate_SalesHeader__</DataField>
         </Field>

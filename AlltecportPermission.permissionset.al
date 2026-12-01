@@ -1,9 +1,7 @@
 permissionset 70200 AlltecportPermission
 {
     Assignable = true;
-    Permissions = tabledata ADENIndustry = RIMD,
-        table ADENIndustry = X,
-        report "ADES_Cust. - Pay. Receipt - AD" = X,
+    Permissions = report "ADES_Cust. - Pay. Receipt - AD" = X,
         report "ADES_Cust. Prod. Sls. by Month" = X,
         report "ADES_Hist. Costing and Pricing" = X,
         report "ADES_Item Register - Qty. - AD" = X,
@@ -25,6 +23,5 @@ permissionset 70200 AlltecportPermission
         report "ADES_Update Ledger Item Detail" = X,
         report "ADES_Update Salesperson Code" = X,
         report "Sales - Cr. Memo - ADP - V1.2" = X,
-        report "Vendor Pay. Receipt-AD-PV 1.3" = X,
-        page ADENIndustries = X;
+        report "Vendor Pay. Receipt-AD-PV 1.3" = X;
 }

@@ -231,9 +231,6 @@ report 70207 "ADES_Sales Shipment - ADP V1.0"
                     column(CustPhoneNo; Cust."Phone No.")
                     {
                     }
-                    column(CompInfoCreditCardSurcharge; CompanyInfo."EN Credit Card Surcharge")
-                    {
-                    }
                     column(Name_CompanyInfo__; CompanyInfo.Name)
                     {
                     }
@@ -911,20 +908,6 @@ report 70207 "ADES_Sales Shipment - ADP V1.0"
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));
-    end;
-
-    local procedure WETLine(GLAccNo: Code[20]): Boolean
-    var
-        GenPostSetup: Record "General Posting Setup";
-    begin
-        //>>CSA.JR 12/09/18
-        GenPostSetup.Reset;
-        GenPostSetup.SetRange("EN Sales WET Account", GLAccNo);
-        if GenPostSetup.FindFirst then
-            exit(true)
-        else
-            exit(false);
-        //<<CSA.JR 12/09/18
     end;
 
     [IntegrationEvent(TRUE, false)]
