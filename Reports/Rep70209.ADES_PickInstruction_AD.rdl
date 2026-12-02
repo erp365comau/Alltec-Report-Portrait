@@ -4120,7 +4120,6 @@ Cstr(Fields!ABN_CompanyInfo__.Value) + Chr(177) +
 Cstr(Fields!OrderPickingListCaption2__.Value) + Chr(177) +
 Cstr(Fields!OrderDate_SalesHeader__.Value) + Chr(177) +
 Cstr(Fields!ExternalDocumentNo_SalesHeader__.Value) + Chr(177) +
-Cstr(Fields!ADES_SaleTermsandConditions_SalesSetup__.Value) + Chr(177) +
 Cstr(Fields!WorkDescriptionText.Value), 1)</Hidden>
                                             </Visibility>
                                             <Style>

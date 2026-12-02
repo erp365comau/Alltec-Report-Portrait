@@ -1066,23 +1066,23 @@ report 70206 "ADES_Sales Invoice - ADP V1.2"
                 //CLEAR(WET29PctOnPriceExGSTTemp1);
                 //<<CSA.JR 12/09/18
                 //  SalesInvLine.Reset;
-                /* SalesInvLine.SetRange("Document No.", "No.");
-                 if SalesInvLine.FindFirst then
-                     repeat
-                         TaxableGST := TaxableGST + (SalesInvLine."Amount Including VAT" - SalesInvLine.Amount);
-                     until SalesInvLine.Next = 0;
-                 SalesInvLine.Reset;
-                 SalesInvLine.SetRange("Document No.", "No.");
-                 if SalesInvLine.FindFirst then
-                     repeat //>>CSA.JR 12/09/18
-                         if not WETLine(SalesInvLine."No.") then begin
-                             if SalesInvLine."VAT %" = 0 then //IF SalesInvLine."Amount Including VAT" - SalesInvLine.Amount = 0 THEN
-                                 GSTFree := GSTFree + SalesInvLine."Amount Including VAT"
-                             else begin
-                                 Taxable := Taxable + SalesInvLine.Amount;
-                             end;
-                         end;
-                     until SalesInvLine.Next = 0;*/
+                SalesInvLine.SetRange("Document No.", "No.");
+                if SalesInvLine.FindFirst then
+                    repeat
+                        TaxableGST := TaxableGST + (SalesInvLine."Amount Including VAT" - SalesInvLine.Amount);
+                    until SalesInvLine.Next = 0;
+                SalesInvLine.Reset;
+                SalesInvLine.SetRange("Document No.", "No.");
+                if SalesInvLine.FindFirst then
+                    repeat //>>CSA.JR 12/09/18
+                           // if not WETLine(SalesInvLine."No.") then begin
+                        if SalesInvLine."VAT %" = 0 then //IF SalesInvLine."Amount Including VAT" - SalesInvLine.Amount = 0 THEN
+                            GSTFree := GSTFree + SalesInvLine."Amount Including VAT"
+                        else begin
+                            Taxable := Taxable + SalesInvLine.Amount;
+                        end;
+                    //end;
+                    until SalesInvLine.Next = 0;
                 PostedSalesInvLine.Reset;
                 PostedSalesInvLine.SetFilter("Document No.", "Sales Invoice Header"."No.");
                 PostedSalesInvLine.SetFilter(Description, '<>%1', ''); //mapa
