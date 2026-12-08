@@ -34,13 +34,13 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>3.53646cm</Width>
+                                    <Width>4.17415cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>1.93802cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>5.89819cm</Width>
+                                    <Width>5.2605cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>1.59469cm</Width>
@@ -297,6 +297,7 @@
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="PurchaseLineNo2">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>

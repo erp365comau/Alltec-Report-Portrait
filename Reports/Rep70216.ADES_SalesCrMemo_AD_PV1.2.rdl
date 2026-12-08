@@ -34,13 +34,13 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.81cm</Width>
+                                    <Width>2.88679cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>1.25995cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>5.74005cm</Width>
+                                    <Width>4.63505cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>1.55cm</Width>
@@ -420,6 +420,7 @@
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="SalesCrMemoLineNo3">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
@@ -448,6 +449,7 @@
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
+                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
@@ -869,7 +871,7 @@
                               </Filters>
                               <Top>0.03528cm</Top>
                               <Height>2.78791cm</Height>
-                              <Width>17.98236cm</Width>
+                              <Width>17.95415cm</Width>
                               <Style>
                                 <Border>
                                   <Style>None</Style>
@@ -4799,7 +4801,6 @@ Cstr(Fields!DocumentNo_TempSalesShptLine__.Value), 1)</Hidden>
                 </Textbox>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0in</Top>
               <Height>5.132cm</Height>
               <Width>18.01056cm</Width>
               <Style>
