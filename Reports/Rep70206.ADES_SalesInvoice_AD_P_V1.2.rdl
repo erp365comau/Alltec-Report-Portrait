@@ -24,7 +24,7 @@
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>6.20336cm</Height>
+                  <Height>6.25cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -5178,7 +5178,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>5.00336cm</Top>
+                              <Top>5.05cm</Top>
                               <Left>0cm</Left>
                               <Height>1.2cm</Height>
                               <Width>18.95701cm</Width>
@@ -5237,7 +5237,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
             <PageBreak>
               <BreakLocation>End</BreakLocation>
             </PageBreak>
-            <Height>6.20336cm</Height>
+            <Height>6.25cm</Height>
             <Width>18.95701cm</Width>
             <Style>
               <FontSize>9pt</FontSize>
@@ -16932,7 +16932,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
             <Style />
           </Tablix>
         </ReportItems>
-        <Height>6.20336cm</Height>
+        <Height>6.25cm</Height>
         <Style />
       </Body>
       <Width>18.95702cm</Width>
