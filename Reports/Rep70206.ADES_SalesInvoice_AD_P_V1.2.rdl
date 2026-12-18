@@ -19870,7 +19870,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=FormatNumber(Code.GetData(98,1),2)</Value>
+                          <Value>=FormatNumber(CDec(Code.GetData(94,1)) + CDec(Code.GetData(98,1)),2)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>9pt</FontSize>
@@ -20014,7 +20014,7 @@ Cstr(Fields!DueDate_SalesInvHeader.Value), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=FormatNumber(Code.GetData(95,1),2)</Value>
+                          <Value>=FormatNumber(CDec(Code.GetData(94,1)) + CDec(Code.GetData(95,1)),2)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>9pt</FontSize>
